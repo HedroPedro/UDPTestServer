@@ -58,6 +58,7 @@ udpServer.bind(UDP_PORT, () => {
 udpServer.on("message", (msg) => {
     // Armazena o buffer da imagem recebida
     latestImageBuffer = Buffer.from(msg);
+    console.log("Recebeu!");
 
     // Envia a imagem para todos os clientes WebSocket conectados
     const base64Image = latestImageBuffer.toString('base64');

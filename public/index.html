@@ -28,7 +28,7 @@
 
     <h1>Controle do Carrinho</h1>
     <div class="status">Conecte seu controle de PS4 e pressione qualquer botão para ativá-lo.</div>
-    <img id="camera" style="margin-top:30px;max-width:90vw;max-height:60vh;border:2px solid #333;" alt="Imagem da câmera" hidden/>
+    <img id="camera" style="margin-top:30px;max-width:90vw;max-height:60vh;border:2px solid #333;" alt="Imagem da câmera"/>
 
     <script>
         const ws = new WebSocket('ws://' + window.location.host);
@@ -62,6 +62,7 @@
             gamepadIndex = event.gamepad.index;
             console.log('Gamepad conectado no índice %d: %s', gamepadIndex, event.gamepad.id);
             document.querySelector('.status').innerText = 'Controle conectado! Use os analógicos ou o D-pad para controlar o carrinho.';
+            document.getElementById('camera').hidden = false;
             gameLoop();
         });
 
@@ -93,15 +94,15 @@
 
             // Lógica para o D-pad ou analógico
             if (up || verticalAxis < -deadzone) {
-                currentCommand = 'forward';
+                currentCommand = 1;
             } else if (down || verticalAxis > deadzone) {
-                currentCommand = 'backward';
+                currentCommand = 2;
             } else if (left || horizontalAxis < -deadzone) {
-                currentCommand = 'left';
+                currentCommand = 3;
             } else if (right || horizontalAxis > deadzone) {
-                currentCommand = 'right';
+                currentCommand = 4;
             } else {
-                currentCommand = 'stop';
+                currentCommand = 2;
             }
 
             // Envia o comando apenas se ele mudou
